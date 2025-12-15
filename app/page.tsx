@@ -1,49 +1,784 @@
+import Link from "next/link";
+
+const metrics = [
+  { label: "mentors", value: "2,400+" },
+  { label: "acceptance rate", value: "6%" },
+  { label: "avg response time", value: "< 3h" },
+];
+
+const modules = [
+  {
+    title: "Pairing Engine",
+    description:
+      "Signal-first matching. Domain, pace, and constraints aligned before the first call.",
+    specs: ["mentor graph", "goal vectors", "availability fit"],
+    icon: "nodes",
+  },
+  {
+    title: "Briefing Rooms",
+    description:
+      "Structured sessions with pre-reads, decision logs, and high-bandwidth async follow-ups.",
+    specs: ["agenda templates", "decision capture", "artifact review"],
+    icon: "brief",
+  },
+  {
+    title: "Feedback Loop",
+    description:
+      "Tight iteration cycles. Measure outcomes, adjust tactics, and keep velocity.",
+    specs: ["weekly deltas", "blocker removal", "skill calibration"],
+    icon: "loop",
+  },
+  {
+    title: "Cohort Ops",
+    description:
+      "Peer pressure without noise. Small cohorts for collaborative growth and accountability.",
+    specs: ["micro-cohorts", "review rituals", "shared playbooks"],
+    icon: "stack",
+  },
+];
+
+const steps = [
+  {
+    title: "Submit signal",
+    description:
+      "A short intake: current surface area, near-term target, constraints, and working cadence.",
+  },
+  {
+    title: "Match + baseline",
+    description:
+      "We pair you with an operator who has been in the arena. Baseline metrics and a plan.",
+  },
+  {
+    title: "Execute cycles",
+    description:
+      "Weekly sprints + async checkpoints. Compress years of learning into weeks.",
+  },
+];
+
+const fromList = [
+  "Stripe",
+  "DeepMind",
+  "OpenAI",
+  "Palantir",
+  "Netflix",
+  "Figma",
+  "Airbnb",
+  "Google",
+  "Sequoia",
+  "MIT",
+];
+
+const testimonials = [
+  {
+    quote:
+      "Operator-level guidance. We rewired my roadmap in two sessions and removed three dead ends.",
+    name: "Rina K.",
+    role: "Product Lead",
+    outcome: "Shipped a new onboarding flow in 14 days",
+  },
+  {
+    quote:
+      "High-bandwidth mentorship that respects time. Clear feedback, tight loops, no theater.",
+    name: "Marcus D.",
+    role: "Senior Engineer",
+    outcome: "Promoted to Staff with a measurable scope plan",
+  },
+  {
+    quote:
+      "Learning at the edge: hard questions, practical answers, and accountability baked in.",
+    name: "Leila S.",
+    role: "Founder",
+    outcome: "Rebuilt pricing + sales motion in 3 weeks",
+  },
+];
+
+const faqs = [
+  {
+    q: "What makes this different from generic coaching?",
+    a: "We run a repeatable operating system: structured briefs, artifact review, decision logs, and measurable deltas. No motivational filler.",
+  },
+  {
+    q: "Who are the mentors?",
+    a: "Builders, researchers, and leaders who have shipped. They’ve been in the arena and know the cost of mistakes.",
+  },
+  {
+    q: "How fast do mentors respond?",
+    a: "Async by default. Most threads get a response within hours, not days. We optimize for momentum.",
+  },
+  {
+    q: "Can I change mentors?",
+    a: "Yes. If the fit is off, we re-match quickly and keep your artifacts and context intact.",
+  },
+  {
+    q: "Is this for beginners?",
+    a: "It works best when you’re already executing. If you’re early, we’ll focus on fundamentals and fast feedback.",
+  },
+];
+
+function Icon({ name }: { name: (typeof modules)[number]["icon"] }) {
+  const common = "h-5 w-5";
+
+  if (name === "nodes") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className={common}
+        fill="none"
+      >
+        <path
+          d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M7 7l10 0M7 17l10 0M7 7l0 10M17 7l0 10"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeOpacity="0.7"
+        />
+      </svg>
+    );
+  }
+
+  if (name === "brief") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className={common}
+        fill="none"
+      >
+        <path
+          d="M8 6h8M8 10h8M8 14h5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeOpacity="0.7"
+        />
+      </svg>
+    );
+  }
+
+  if (name === "loop") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className={common}
+        fill="none"
+      >
+        <path
+          d="M20 12a8 8 0 0 1-14.3 4.9"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M4 12a8 8 0 0 1 14.3-4.9"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeOpacity="0.7"
+        />
+        <path
+          d="M5.5 17.2 5 20l2.8-.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18.5 6.8 19 4l-2.8.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={common}
+      fill="none"
+    >
+      <path
+        d="M7 7h10M7 12h10M7 17h10"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M6 5h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeOpacity="0.7"
+      />
+    </svg>
+  );
+}
+
+function HeroVisual() {
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset]">
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.12]" />
+      <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.28] mix-blend-soft-light" />
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-300/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 right-10 h-72 w-72 rounded-full bg-indigo-400/10 blur-3xl" />
+
+      <div className="relative">
+        <div className="flex items-center justify-between gap-4">
+          <div className="text-xs font-medium tracking-[0.18em] text-white/60">
+            MISSION LOG
+          </div>
+          <div className="rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[11px] font-medium text-white/60">
+            live / v0.1
+          </div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-[1fr_auto] gap-6">
+          <div>
+            <div className="text-sm font-semibold text-white/90">
+              Mentor + Mentee
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-white/65">
+              Silhouette collaboration with artifact-level feedback. Less talk. More
+              execution.
+            </p>
+
+            <div className="mt-6 space-y-3">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+                <div className="text-xs font-medium text-white/70">brief</div>
+                <div className="text-xs text-white/55">decision log → updated</div>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+                <div className="text-xs font-medium text-white/70">review</div>
+                <div className="text-xs text-white/55">artifact diff → 12 notes</div>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+                <div className="text-xs font-medium text-white/70">cycle</div>
+                <div className="text-xs text-white/55">weekly delta → +1</div>
+              </div>
+            </div>
+          </div>
+
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 240 280"
+            className="h-[240px] w-[190px] self-end text-white/80"
+          >
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="rgb(34,211,238)" stopOpacity="0.55" />
+                <stop offset="1" stopColor="rgb(129,140,248)" stopOpacity="0.35" />
+              </linearGradient>
+              <radialGradient id="r" cx="50%" cy="35%" r="65%">
+                <stop offset="0" stopColor="white" stopOpacity="0.15" />
+                <stop offset="1" stopColor="white" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            <rect x="0" y="0" width="240" height="280" fill="url(#r)" />
+
+            <path
+              d="M60 210c0-34 28-62 62-62s62 28 62 62"
+              stroke="url(#g)"
+              strokeWidth="2"
+              strokeOpacity="0.8"
+              fill="none"
+            />
+
+            <g fill="none" stroke="url(#g)" strokeWidth="2" strokeOpacity="0.9">
+              <path d="M82 118c0-20 16-36 36-36s36 16 36 36" />
+              <path d="M54 210c0-40 28-72 64-72" strokeOpacity="0.45" />
+              <path d="M186 210c0-40-28-72-64-72" strokeOpacity="0.45" />
+            </g>
+
+            <g fill="white" fillOpacity="0.12">
+              <circle cx="95" cy="78" r="24" />
+              <circle cx="145" cy="78" r="24" />
+              <path d="M68 192c6-34 34-60 68-60s62 26 68 60" />
+            </g>
+
+            <g stroke="white" strokeOpacity="0.2" strokeWidth="1">
+              <path d="M22 40h196" />
+              <path d="M22 64h196" />
+              <path d="M22 88h196" />
+              <path d="M22 112h196" />
+              <path d="M22 136h196" />
+              <path d="M22 160h196" />
+              <path d="M22 184h196" />
+            </g>
+
+            <g fill="white" fillOpacity="0.45">
+              <circle cx="210" cy="48" r="2" />
+              <circle cx="210" cy="112" r="2" />
+              <circle cx="210" cy="176" r="2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16 bg-white dark:bg-black">
-        <svg
-          viewBox="0 0 69 26"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="fill-black dark:fill-white"
-        >
-          <path d="M13.7917 24.3604C12.4622 25.3549 10.7895 25.8884 8.82032 25.8884C6.66971 25.8884 4.87412 25.3543 3.47587 24.3604H13.7917Z"></path>
-          <path d="M27.8204 24.3604C26.802 25.2894 25.534 25.8884 24.1756 25.8884C22.4188 25.8884 21.02 25.339 20.108 24.3604H27.8204Z"></path>
-          <path d="M44.5726 24.3604C43.0194 25.3511 41.0762 25.8884 38.8367 25.8884C36.5972 25.8884 34.6541 25.3511 33.1008 24.3604H44.5726Z"></path>
-          <path d="M6.10452 21.7838C6.64469 22.5408 7.32257 23.0964 8.12748 23.4234H2.40008C1.94592 22.9414 1.55318 22.3936 1.22435 21.7838H6.10452Z"></path>
-          <path d="M15.9753 21.7838C15.6457 22.3936 15.2602 22.9415 14.8213 23.4234H11.8608C12.7015 23.0973 13.4264 22.543 14.0227 21.7838H15.9753Z"></path>
-          <path d="M23.2016 21.7838C23.3205 22.5267 23.6272 23.0906 24.0875 23.4234H19.4507C19.2008 22.9377 19.0348 22.3887 18.9611 21.7838H23.2016Z"></path>
-          <path d="M29.6415 21.7838C29.3929 22.3649 29.0672 22.9198 28.6798 23.4234H26.2913C26.809 23.0921 27.2884 22.5303 27.6965 21.7838H29.6415Z"></path>
-          <path d="M34.7756 21.7838C35.1876 22.498 35.7076 23.0447 36.3327 23.4234H31.8901C31.3725 22.9406 30.9182 22.3925 30.5327 21.7838H34.7756Z"></path>
-          <path d="M47.1403 21.7838C46.7548 22.3925 46.3005 22.9406 45.7829 23.4234H41.3477C41.9765 23.0447 42.5011 22.4979 42.9178 21.7838H47.1403Z"></path>
-          <path d="M4.97293 19.2072C5.1237 19.8073 5.31836 20.3552 5.55486 20.8468H0.788749C0.585257 20.3346 0.420002 19.7875 0.293988 19.2072H4.97293Z"></path>
-          <path d="M16.9458 19.2072C16.8042 19.7876 16.6278 20.3347 16.4179 20.8468H14.6376C14.9063 20.3562 15.1356 19.8083 15.3244 19.2072H16.9458Z"></path>
-          <path d="M23.146 20.8468H18.9172V19.2072H23.146V20.8468Z"></path>
-          <path d="M33.879 19.2072C33.9937 19.8097 34.1454 20.3562 34.3337 20.8468H30.0171C30.0067 20.8251 29.9961 20.8035 29.9859 20.7817C29.9802 20.8034 29.9741 20.8251 29.9682 20.8468H28.1326C28.3289 20.3505 28.4984 19.8012 28.6354 19.2072H33.879Z"></path>
-          <path d="M48.2582 19.2072C48.1017 19.7867 47.8998 20.3339 47.6561 20.8468H43.3651C43.5558 20.3562 43.71 19.8097 43.8264 19.2072H48.2582Z"></path>
-          <path d="M4.61127 16.6306C4.63883 17.207 4.69545 17.7543 4.78 18.2703H0.128844C0.056725 17.7466 0.0134713 17.1997 0 16.6306H4.61127Z"></path>
-          <path d="M17.2781 17.2464C17.2423 17.5969 17.1958 17.9383 17.1392 18.2703H15.5758C15.6704 17.8506 15.7479 17.4096 15.8073 16.9484L17.2781 17.2464Z"></path>
-          <path d="M23.146 18.2703H18.9172V16.6306H23.146V18.2703Z"></path>
-          <path d="M33.6225 16.6306C33.6374 17.2111 33.6755 17.7576 33.7361 18.2703H28.8183C28.902 17.7493 28.9618 17.2012 28.9946 16.6306H33.6225Z"></path>
-          <path d="M48.643 16.6306C48.6191 17.199 48.5595 17.7459 48.4664 18.2703H43.9719C44.0335 17.7576 44.072 17.211 44.0873 16.6306H48.643Z"></path>
-          <path d="M23.146 6.89115H28.9193V8.56739H23.146V15.6937H18.9172V8.56739H15.8592L16.4324 14.49L14.9983 14.6762C14.0055 9.75933 13.1963 8.00865 9.8132 7.85966C6.45181 7.85968 4.61542 10.5441 4.592 15.6937H0.00268892C0.175472 9.48821 3.32011 6.14613 8.93079 6.14613C9.77653 6.14614 10.7326 6.25781 11.8725 6.51853C13.152 6.78855 14.2702 6.89115 15.697 6.89115C19.7286 6.89112 21.3074 4.20914 22.0796 0H23.146V6.89115Z"></path>
-          <path d="M38.8367 6.14613C44.6383 6.14616 48.4971 9.86614 48.6497 15.6937H44.092C44.0101 10.6034 42.1785 7.97132 38.8367 7.97128C35.5308 7.97128 33.6998 10.6034 33.618 15.6937H29.0235C29.1761 9.86611 33.0351 6.14613 38.8367 6.14613Z"></path>
-          <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M58.5142 19.14C59.5559 19.14 60.9024 19.5091 60.9532 22.5701H58.3236C57.7138 22.5701 57.3201 22.734 57.3709 23.3763C57.5233 25.2074 57.9934 25.385 58.6413 25.385C59.3145 25.385 59.937 25.18 60.2545 23.9229C60.28 23.8546 60.4706 23.8545 60.5468 23.8545C60.6103 23.8545 60.8389 23.8546 60.8135 23.9229C60.4197 25.6993 59.6702 26 58.6413 26C57.5996 26 55.9862 25.631 55.9862 22.5701C55.9862 19.4954 57.536 19.14 58.5142 19.14ZM58.5142 19.5773C57.9044 19.5773 57.4217 19.9736 57.3455 22.0917H59.5813C59.5051 19.9737 59.1367 19.5773 58.5142 19.5773Z"
-          ></path>
-          <path d="M63.258 19.2631C63.3215 19.2631 63.3342 19.4543 63.3342 19.509C63.3342 19.55 63.3216 19.7276 63.258 19.7276C62.6737 19.7276 62.7118 20.083 62.8262 20.5066C62.9913 21.1899 63.5121 22.9663 63.6137 23.4309C63.6391 23.5676 63.7662 23.5539 63.817 23.4309L65.0238 20.1786C65.0365 20.124 65.1763 20.124 65.2525 20.124C65.3287 20.124 65.4685 20.124 65.4939 20.1786L66.6625 23.4309C66.7006 23.5539 66.8404 23.5539 66.8658 23.4309L67.6661 20.5203C67.7931 20.083 67.8186 19.7276 67.2342 19.7276C67.1834 19.7276 67.1707 19.5773 67.1707 19.509C67.1707 19.427 67.1834 19.2631 67.2342 19.2631H68.9238C68.9746 19.2631 69 19.427 69 19.509C69 19.5773 68.9746 19.7276 68.9238 19.7276C68.3903 19.7276 68.2378 20.1239 68.1235 20.5339C67.9965 20.9438 66.5613 25.8484 66.5482 25.9043C66.5228 25.959 66.4339 25.959 66.3704 25.959C66.3069 25.959 66.2179 25.9317 66.2052 25.9043C66.1036 25.426 65.0619 22.6247 64.9222 22.1054C64.9095 21.9824 64.7443 21.9824 64.7062 22.1191C64.6554 22.2286 63.3347 25.8485 63.3216 25.9043C63.3089 25.959 63.2326 25.959 63.1564 25.959C63.0802 25.959 63.004 25.959 62.9786 25.9043L61.4033 20.5339C61.2763 20.0693 61.1111 19.7276 60.5649 19.7276C60.5268 19.7276 60.5014 19.591 60.5014 19.509C60.5014 19.4133 60.5268 19.2631 60.5649 19.2631H63.258Z"></path>
-          <path d="M53.2441 19.1264C54.0064 19.1264 55.2766 19.3724 55.2766 21.2718V24.5105C55.2766 24.9204 55.3275 25.3167 55.8991 25.3167C55.9499 25.3167 55.9627 25.4807 55.9627 25.549C55.9627 25.631 55.9499 25.795 55.8991 25.795H53.2823C53.2441 25.795 53.2187 25.6584 53.2187 25.5627C53.2187 25.4671 53.2314 25.3167 53.2823 25.3167C53.8666 25.3167 53.892 24.9204 53.892 24.5105V21.5178C53.892 19.9053 53.4347 19.8507 53.0536 19.8507C52.4184 19.8507 52.2024 20.3699 52.0119 20.7525V24.5105C52.0119 24.9341 52.0627 25.3167 52.6598 25.3167C52.7106 25.3167 52.7233 25.508 52.7233 25.549C52.7233 25.6037 52.6979 25.795 52.6598 25.795H49.8777C49.8269 25.795 49.8015 25.6583 49.8015 25.549C49.8015 25.4671 49.8269 25.3168 49.8777 25.3167C50.6526 25.3167 50.7034 24.9068 50.7034 24.5105V20.5476C50.7034 20.0693 50.5764 19.7413 49.8777 19.7413C49.8269 19.7413 49.8015 19.6047 49.8015 19.4954C49.8015 19.3861 49.8269 19.2631 49.8777 19.2631H51.6308C51.8213 19.2631 51.9611 19.3314 51.9992 19.673C52.0119 19.7687 52.0754 19.796 52.1389 19.7276C52.3422 19.4817 52.6598 19.1264 53.2441 19.1264Z"></path>
-          <path d="M48.0394 25.9621H46.8V24.629H48.0394V25.9621Z"></path>
-        </svg>
-        <div className="flex flex-col items-center text-center">
-          <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Ready for your first task
-          </h1>
+    <div className="min-h-screen bg-[#05060A] text-white">
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_25%_-10%,rgba(34,211,238,0.10),transparent_52%),radial-gradient(circle_at_80%_0%,rgba(129,140,248,0.10),transparent_45%),radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.04),transparent_50%)]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-noise opacity-[0.18]" />
+
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-8">
+        <div className="flex items-center gap-3">
+          <div className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.03] shadow-[0_0_0_1px_rgba(255,255,255,0.03)_inset]">
+            <div className="h-2.5 w-2.5 rounded-full bg-cyan-200/80" />
+          </div>
+          <div className="text-sm font-semibold tracking-wide">
+            Axiom Mentorship
+          </div>
         </div>
+
+        <nav className="hidden items-center gap-6 text-sm text-white/70 md:flex">
+          <Link className="hover:text-white" href="/#modules">
+            Ecosystem
+          </Link>
+          <Link className="hover:text-white" href="/#how">
+            How it works
+          </Link>
+          <Link className="hover:text-white" href="/#proof">
+            Proof
+          </Link>
+          <Link className="hover:text-white" href="/#faq">
+            FAQ
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <Link
+            href="/#apply"
+            className="hidden rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/[0.07] hover:text-white md:inline-flex"
+          >
+            Apply
+          </Link>
+          <Link
+            href="/#apply"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-to-b from-cyan-300/20 to-cyan-300/[0.06] px-4 py-2 text-sm font-semibold text-cyan-100 ring-1 ring-cyan-200/30 shadow-[0_0_0_1px_rgba(34,211,238,0.12)_inset,0_18px_60px_rgba(0,0,0,0.55)] transition hover:ring-cyan-200/55"
+          >
+            Start
+          </Link>
+        </div>
+      </header>
+
+      <main>
+        <section className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-16 md:pb-24 md:pt-24">
+          <div className="grid items-start gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-medium tracking-[0.16em] text-white/70">
+                mentorship at scale <span className="text-white/40">/</span>
+                building the next generation of leaders
+              </p>
+
+              <h1 className="mt-8 text-balance text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
+                High-Bandwidth Mentorship for Great Minds
+              </h1>
+
+              <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/70 md:text-lg">
+                Operator-level guidance, tight feedback loops, and async support.
+                Compress years of learning into weeks—turn potential into execution.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/#apply"
+                  className="inline-flex items-center justify-center rounded-full bg-gradient-to-b from-cyan-300/22 to-cyan-300/[0.05] px-6 py-3 text-sm font-semibold text-cyan-100 ring-1 ring-cyan-200/30 shadow-[0_0_0_1px_rgba(34,211,238,0.12)_inset,0_18px_60px_rgba(0,0,0,0.55)] transition hover:ring-cyan-200/55"
+                >
+                  Apply as a Mentee
+                </Link>
+                <Link
+                  href="/#apply"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/[0.07] hover:text-white"
+                >
+                  Become a Mentor
+                </Link>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-black/30 p-5 sm:grid-cols-3">
+                {metrics.map((m) => (
+                  <div key={m.label} className="flex items-baseline justify-between">
+                    <div className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                      {m.label}
+                    </div>
+                    <div className="text-lg font-semibold text-white/90">
+                      {m.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <HeroVisual />
+          </div>
+        </section>
+
+        <section
+          id="modules"
+          className="mx-auto w-full max-w-6xl px-6 py-20 md:py-24"
+        >
+          <div className="flex items-end justify-between gap-8">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">
+                Mentorship Ecosystem Modules
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                Built like an operator stack.
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
+                Four modules that keep signal high and noise low. Every interaction
+                produces artifacts you can reuse.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {modules.map((m) => (
+              <div
+                key={m.title}
+                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset]"
+              >
+                <div className="pointer-events-none absolute inset-0 bg-grid opacity-0 transition group-hover:opacity-[0.12]" />
+                <div className="flex items-start gap-4">
+                  <div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-black/40 text-cyan-100">
+                    <Icon name={m.icon} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold tracking-tight">
+                      {m.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/65">
+                      {m.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {m.specs.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs font-medium text-white/60"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="how"
+          className="mx-auto w-full max-w-6xl px-6 py-20 md:py-24"
+        >
+          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-start">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">
+                How It Works
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                Three steps. Tight loops.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-white/65 md:text-base">
+                Designed for high-agency people. Minimal overhead, maximum clarity.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-3">
+              {steps.map((s, i) => (
+                <div
+                  key={s.title}
+                  className="relative rounded-3xl border border-white/10 bg-white/[0.03] p-7 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset]"
+                >
+                  <div className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                    step {i + 1}
+                  </div>
+                  <div className="mt-3 text-lg font-semibold tracking-tight">
+                    {s.title}
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-white/65">
+                    {s.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="proof"
+          className="mx-auto w-full max-w-6xl px-6 py-20 md:py-24"
+        >
+          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset] md:p-10">
+            <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-start">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">
+                  Mentor Proof
+                </p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                  Mentors who have been in the arena.
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-white/65 md:text-base">
+                  We optimize for credibility: shipped systems, real constraints,
+                  measurable outcomes.
+                </p>
+
+                <div className="mt-8 space-y-3 text-sm text-white/70">
+                  <div className="flex gap-3">
+                    <span className="mt-0.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70" />
+                    <span>
+                      Artifact-first: review docs, code, decks, and decision logs.
+                    </span>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="mt-0.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70" />
+                    <span>
+                      Pragmatic: trade-offs, constraints, and execution paths.
+                    </span>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="mt-0.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70" />
+                    <span>
+                      Outcome-driven: define metrics, ship iterations, measure deltas.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                  from
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {fromList.map((org) => (
+                    <div
+                      key={org}
+                      className="rounded-full border border-white/10 bg-black/40 px-4 py-2 text-sm font-medium text-white/70"
+                    >
+                      {org}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-white/10 bg-black/30 p-5">
+                    <div className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                      coverage
+                    </div>
+                    <div className="mt-2 text-lg font-semibold">Product → Research</div>
+                    <p className="mt-2 text-sm leading-relaxed text-white/65">
+                      PM, engineering, design, leadership, research, and execution
+                      systems.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-black/30 p-5">
+                    <div className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                      bar
+                    </div>
+                    <div className="mt-2 text-lg font-semibold">Low ego. High rigor.</div>
+                    <p className="mt-2 text-sm leading-relaxed text-white/65">
+                      Direct feedback, clear trade-offs, and a bias toward shipping.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto w-full max-w-6xl px-6 py-20 md:py-24">
+          <div className="flex items-end justify-between gap-8">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">
+                Testimonials
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                High signal. Measurable outcomes.
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
+                This is mentorship designed for collaborative growth—fast feedback,
+                clear artifacts, and accountability.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {testimonials.map((t) => (
+              <div
+                key={t.name}
+                className="relative rounded-3xl border border-white/10 bg-white/[0.03] p-7 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset]"
+              >
+                <p className="text-sm leading-relaxed text-white/75">“{t.quote}”</p>
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <div className="text-sm font-semibold">{t.name}</div>
+                  <div className="mt-1 text-sm text-white/60">{t.role}</div>
+                  <div className="mt-3 text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                    outcome
+                  </div>
+                  <div className="mt-2 text-sm text-white/70">{t.outcome}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="faq"
+          className="mx-auto w-full max-w-6xl px-6 py-20 md:py-24"
+        >
+          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">
+                FAQ
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                Clear answers. No ceremony.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-white/65 md:text-base">
+                If you care about execution, you’ll care about the details.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {faqs.map((f) => (
+                <details
+                  key={f.q}
+                  className="group rounded-3xl border border-white/10 bg-white/[0.03] p-7 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset]"
+                >
+                  <summary className="cursor-pointer list-none select-none text-base font-semibold tracking-tight text-white/90">
+                    <div className="flex items-start justify-between gap-6">
+                      <span>{f.q}</span>
+                      <span className="mt-1 text-white/40 transition group-open:rotate-45 group-open:text-white/70">
+                        +
+                      </span>
+                    </div>
+                  </summary>
+                  <p className="mt-4 text-sm leading-relaxed text-white/65">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="apply"
+          className="mx-auto w-full max-w-6xl px-6 pb-24 pt-8 md:pb-28"
+        >
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-10 shadow-[0_0_0_1px_rgba(255,255,255,0.04)_inset]">
+            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.14]" />
+            <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.25] mix-blend-soft-light" />
+            <div className="pointer-events-none absolute -top-24 right-10 h-80 w-80 rounded-full bg-cyan-300/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 left-8 h-80 w-80 rounded-full bg-indigo-400/10 blur-3xl" />
+
+            <div className="relative grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/50">
+                  Final CTA
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+                  Ready to run the loop?
+                </h2>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 md:text-base">
+                  High-bandwidth mentorship for people learning at the edge. Weekly
+                  cycles, operator-grade feedback, and a bias toward shipping.
+                </p>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href="/#apply"
+                    className="inline-flex items-center justify-center rounded-full bg-gradient-to-b from-cyan-300/22 to-cyan-300/[0.05] px-6 py-3 text-sm font-semibold text-cyan-100 ring-1 ring-cyan-200/30 shadow-[0_0_0_1px_rgba(34,211,238,0.12)_inset,0_18px_60px_rgba(0,0,0,0.55)] transition hover:ring-cyan-200/55"
+                  >
+                    Apply as a Mentee
+                  </Link>
+                  <Link
+                    href="/#apply"
+                    className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/[0.07] hover:text-white"
+                  >
+                    Become a Mentor
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-white/10 bg-black/30 p-7">
+                <div className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                  What you get
+                </div>
+                <div className="mt-4 space-y-4 text-sm text-white/70">
+                  <div className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70" />
+                    <span>Weekly session + async thread for tactical follow-through.</span>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70" />
+                    <span>Artifact review: docs, code, decks, and strategy memos.</span>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70" />
+                    <span>Execution plan with metrics. Track deltas, not vibes.</span>
+                  </div>
+                </div>
+
+                <div className="mt-8 rounded-2xl border border-white/10 bg-black/40 p-5">
+                  <div className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+                    admission
+                  </div>
+                  <div className="mt-2 text-sm text-white/70">
+                    Limited seats. We accept based on signal and readiness to execute.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <footer className="border-t border-white/10 bg-black/30">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-12 md:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <div className="text-sm font-semibold">Axiom Mentorship</div>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60">
+              Turn potential into execution. High-bandwidth mentorship, built for
+              collaborative growth.
+            </p>
+            <div className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-white/45">
+              © {new Date().getFullYear()} Axiom
+            </div>
+          </div>
+
+          <div className="grid gap-3 text-sm text-white/65 sm:grid-cols-2">
+            <Link className="hover:text-white" href="/#modules">
+              Ecosystem modules
+            </Link>
+            <Link className="hover:text-white" href="/#how">
+              How it works
+            </Link>
+            <Link className="hover:text-white" href="/#proof">
+              Mentor proof
+            </Link>
+            <Link className="hover:text-white" href="/#faq">
+              FAQ
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
